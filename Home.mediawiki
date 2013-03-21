@@ -1,0 +1,20 @@
+Welcome to the mor1kx wiki!
+
+We're going to use this more in future. For now, here's a random thing for the front page.
+
+= Code Size =
+
+Here's the code size as calculated with "cloc --force-lang="C" *.v":
+
+        34 text files.
+        34 unique files.                              
+         0 files ignored.
+  http://cloc.sourceforge.net v 1.53  T=0.5 s (68.0 files/s, 28966.0 lines/s)
+  -------------------------------------------------------------------------------
+  Language                     files          blank        comment           code
+  -------------------------------------------------------------------------------
+  C                               34           1940           2313          10230
+  -------------------------------------------------------------------------------
+  SUM:                            34           1940           2313          10230
+  -------------------------------------------------------------------------------
+
