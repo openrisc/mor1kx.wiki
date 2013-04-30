@@ -8,11 +8,23 @@ There's [https://github.com/openrisc/mor1kx/blob/master/doc/mor1kx.asciidoc more
 
 If you're looking for reference SoCs (System on Chips) which use the mor1kx, look no further than [https://github.com/juliusbaxter/mor1kx-dev-env mor1kx-dev-env] - basically [http://opencores.org/or1k/ORPSoC ORPSoC] which has been customised for mor1kx development. There's tutorials on the [https://github.com/juliusbaxter/mor1kx-dev-env/wiki wiki there] with details on how to get up and running with this thing.
 
+= Licensing =
+
+This work is intended to be open source, but because there are no obviously appropriate licenses to achieve copy left for hardware designs (ultimately what RTL code becomes in ASICs - it's less obvious what it becomes in FPGAs) it's licensed under the [http://juliusbaxter.net/ohdl/ Open Hardware Description License] which I ([http://juliusbaxter.net Julius]) made up out of the [http://www.mozilla.org/MPL/2.0/ Mozilla Public License 2.0].
+
+I want a weak copy-left hardware so ASIC designers can collaborate with us without fear of having to divulge the proprietary portions of the chip, which a strong copy-left license would require. Getting something back is better than getting nothing back.
+
+If you don't like it, my license lets you relicense this work under the GPLs (are you crazy?!) or the more considered [http://www.ohwr.org/projects/cernohl/wiki CERN OHL].
+
+Licensing rant over.
+
 = Implementation statistics =
 
 TODO!
 
 = Code Size =
+
+Out of interest, here is how much code there is. (Verilog is similar to C code in terms of comments and general rules, so we'll count as C code here.)
 
  Here's the code size as calculated with <tt>cloc --force-lang="C" *.v</tt>:
       34 text files.
