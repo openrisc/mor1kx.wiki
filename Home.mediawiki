@@ -1,20 +1,25 @@
 Welcome to the mor1kx wiki!
 
-We're going to use this more in future. For now, here's a random thing for the front page.
+There's [https://github.com/openrisc/mor1kx/blob/master/doc/mor1kx.asciidoc more documentation in AsciiDoc format] in the <tt>doc/</tt> path.
+
+If you're looking for reference SoCs which use the mor1kx, look no further than [https://github.com/juliusbaxter/mor1kx-dev-env mor1kx-dev-env] - basically [http://opencores.org/or1k/ORPSoC ORPSoC] which has been customised for mor1kx development. There's tutorials on the [https://github.com/juliusbaxter/mor1kx-dev-env/wiki wiki there] with details on how to get up and running with this thing.
+
+= Implementation statistics =
+
+TODO!
 
 = Code Size =
 
-Here's the code size as calculated with "cloc --force-lang="C" *.v":
-
-        34 text files.
-        34 unique files.                              
-         0 files ignored.
-  http://cloc.sourceforge.net v 1.53  T=0.5 s (68.0 files/s, 28966.0 lines/s)
-  -------------------------------------------------------------------------------
-  Language                     files          blank        comment           code
-  -------------------------------------------------------------------------------
-  C                               34           1940           2313          10230
-  -------------------------------------------------------------------------------
-  SUM:                            34           1940           2313          10230
-  -------------------------------------------------------------------------------
-
+ Here's the code size as calculated with <tt>cloc --force-lang="C" *.v</tt>:
+      34 text files.
+      34 unique files.                              
+       0 files ignored.
+ 
+ http://cloc.sourceforge.net v 1.56  T=0.5 s (68.0 files/s, 30726.0 lines/s)
+ -------------------------------------------------------------------------------
+ Language                     files          blank        comment           code
+ -------------------------------------------------------------------------------
+ C                               34           2035           2389          10939
+ -------------------------------------------------------------------------------
+ SUM:                            34           2035           2389          10939
+-------------------------------------------------------------------------------
