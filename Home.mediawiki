@@ -1,8 +1,12 @@
 Welcome to the mor1kx wiki!
 
+= Introduction =
+
+The mor1kx is an [http://opencores.org/or1k/Architecture_Specification OpenRISC 1000 (or1k)] compliant CPU implementation which is written in synthesisable Verilog.
+
 There's [https://github.com/openrisc/mor1kx/blob/master/doc/mor1kx.asciidoc more documentation in AsciiDoc format] in the <tt>doc/</tt> path.
 
-If you're looking for reference SoCs which use the mor1kx, look no further than [https://github.com/juliusbaxter/mor1kx-dev-env mor1kx-dev-env] - basically [http://opencores.org/or1k/ORPSoC ORPSoC] which has been customised for mor1kx development. There's tutorials on the [https://github.com/juliusbaxter/mor1kx-dev-env/wiki wiki there] with details on how to get up and running with this thing.
+If you're looking for reference SoCs (System on Chips) which use the mor1kx, look no further than [https://github.com/juliusbaxter/mor1kx-dev-env mor1kx-dev-env] - basically [http://opencores.org/or1k/ORPSoC ORPSoC] which has been customised for mor1kx development. There's tutorials on the [https://github.com/juliusbaxter/mor1kx-dev-env/wiki wiki there] with details on how to get up and running with this thing.
 
 = Implementation statistics =
 
