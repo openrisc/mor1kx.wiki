@@ -2,6 +2,17 @@ This page contains statistics of the the various implementations of the core.
 
 It is split up into a section for each pipeline.
 
+Feel free to add your own implementation results, but note the following, where possible:
+
+* the commit for the core last synced to
+* the commit of the SoC last synced to
+* the version of the EDA tools
+* the frequency the core was synthesised at
+* the parameters on the core instantiation
+* the FPGA "logic" (LUT) count and flop count (this differs between vendors, but give us an idea)
+
+Maybe this is done better as a table?
+
 = Cappuccino =
 
 = Espresso =
