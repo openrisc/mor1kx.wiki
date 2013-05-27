@@ -4,6 +4,7 @@ It is split up into a section for each pipeline.
 
 Feel free to add your own implementation results, but note the following, where possible:
 
+* give the implementation a name, ie. "smallest possible II" or "speed is all I need!" etc.
 * the commit for the core last synced to
 * the commit of the SoC last synced to
 * the version of the EDA tools
