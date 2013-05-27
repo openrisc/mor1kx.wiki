@@ -10,7 +10,7 @@ Feel free to add your own implementation results, but note the following, where 
 * the version of the EDA tools
 * the frequency the core was synthesised at
 * the parameters on the core instantiation
-* the FPGA "logic" (LUT) count and flop count (this differs between vendors, but give us an idea)
+* the FPGA "logic" (LUT) count and flop count (this differs between vendors, but give us an idea), either numbers or copy the relevant part of the report
 
 Maybe this is done better as a table?
 
