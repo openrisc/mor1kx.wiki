@@ -14,21 +14,21 @@ If you're looking for reference SoCs (System on Chips) which use the mor1kx, loo
 
 = Code Size =
 
-Out of interest, here is how much code there is. (Verilog is similar to C code in terms of comments and general rules, so we'll count as C code here.)
+Out of interest, here is how much code there is as of commit [https://github.com/openrisc/mor1kx/commit/3e1de595ea8adcdd75edfb7cc748eadddafee168 3e1de595ea8adcdd75edfb7cc748eadddafee168] (Verilog is similar to C code in terms of comments and general rules, so we'll count as C code here).
 
- Here's the code size as calculated with <tt>cloc --force-lang="C" *.v</tt>:
-      34 text files.
-      34 unique files.                              
-       0 files ignored.
- 
- http://cloc.sourceforge.net v 1.56  T=0.5 s (68.0 files/s, 30726.0 lines/s)
+Here's the code size as calculated with <tt>cloc --force-lang="C" *.v</tt>:
+
+ 36 text files.
+ 6 unique files.                              
+ 0 files ignored. 
+ http://cloc.sourceforge.net v 1.56  T=0.5 s (72.0 files/s, 31542.0 lines/s)
  -------------------------------------------------------------------------------
  Language                     files          blank        comment           code
  -------------------------------------------------------------------------------
- C                               34           2035           2389          10939
+ C                               36           2074           2502          11195
  -------------------------------------------------------------------------------
- SUM:                            34           2035           2389          10939
--------------------------------------------------------------------------------
+ SUM:                            36           2074           2502          11195
+ -------------------------------------------------------------------------------
 
 = Licensing =
 
