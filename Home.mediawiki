@@ -10,7 +10,7 @@ If you're looking for reference SoCs (System on Chips) which use the mor1kx, loo
 
 = Implementation statistics =
 
-TODO!
+[[Implementation-Statistics|This is on a page of its own.]]
 
 = Code Size =
 
