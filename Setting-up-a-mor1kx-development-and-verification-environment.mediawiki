@@ -1,0 +1,23 @@
+This is a guide to setting up an environment to work with the ''mor1kx'' OpenRISC processor.
+
+= Overview =
+
+This page will detail a set up which allows the development and verification of the ''mor1kx'' processor.
+
+The set up will use the ''mor1kx-generic'' reference design provided by ''[https://github.com/olofk/fusesoc FuseSoC]'' along with the ''[https://github.com/openrisc/orpsoc-cores orpsoc-cores]'' respository of systems, to compile and simulate an ''mor1kx''-based system. A suite of tests (''or1k-tests'') can then be run on this system to help validate the core's functionality. This will require further tools such as an OpenRISC cross compiler tool chain and other tools such as simulators and waveform viewers.
+
+This guide will not outline how to implement and use an ''mor1kx''-based system on FPGA. For that, follow [https://github.com/embecosm/chiphack/wiki/OpenRISC-SoC-Practical-Session-Instructions this guide over on the Embecosm wiki which was used at chiphack 2014].
+
+= Download and install required components =
+
+Follow the guide found on the [https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install Embecosm chip-hack github wiki page] for how to prepare the required tools on your system.
+
+Specifically:
+
+* [https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#general-system-tools General system tools]
+* [https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#openrisc-gnu-tool-chain-from--source OpenRISC compiler tool chain]
+* [https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#fusesoc FuseSoC source]
+* [https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#orpsoc-cores orpsoc-cores source]
+* [https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#icarus-verilog-and-gtkwave Icarus Verilog simulator and GTKWave waveform viewer]
+
+
