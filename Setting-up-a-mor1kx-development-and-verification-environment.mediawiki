@@ -23,3 +23,14 @@ Specifically:
 * [https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#icarus-verilog-and-gtkwave Icarus Verilog simulator and GTKWave waveform viewer]
 
 
+= Running a FuseSoC simulation of the mor1kx-generic system =
+
+First, an explanation of what we're about to use. 
+
+The command-line interface and automation is the job of ''FuseSoC''. FuseSoC provides a neat way of implementing systems (processor(s) and peripherals) based on open source IP cores. It is, by itself, just a set of scripts, however it can be combined with a compatible set of system descriptions and RTL top-levels to automate the aggregation of the IP core components (from wherever they may lie all over the Internet) and compilation and simulation of the whole system.
+
+Once FuseSoC runs a simulation, which will run in batch-mode (where we'll see only messages printed to the console), we have the ability to inspect the various log files it creates. Some of these files are plain text, and others are intended to be viewed graphically, such as a [http://en.wikipedia.org/wiki/Value_change_dump value change dump (VCD) file] in a waveform viewer tool like [http://en.wikipedia.org/wiki/GTKWave GTKWave].
+
+== Launch simulation ==
+
+If you've [[Setting-up-a-mor1kx-development-and-verification-environment#download-and-install-required-components|set up the source code and tools as per the instructions]] then you'll be able to go into your <tt>or1k</tt> directory and run a set off our first simulation.
