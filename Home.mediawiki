@@ -6,7 +6,9 @@ The mor1kx is an [http://opencores.org/or1k/Architecture_Specification OpenRISC 
 
 There's [https://github.com/openrisc/mor1kx/blob/master/doc/mor1kx.asciidoc more documentation in AsciiDoc format] in the <tt>doc/</tt> path.
 
-If you're looking for reference SoCs (System on Chips) which use the mor1kx, look no further than [https://github.com/juliusbaxter/mor1kx-dev-env mor1kx-dev-env] - basically [http://opencores.org/or1k/ORPSoC ORPSoC] which has been customised for mor1kx development. There's tutorials on the [https://github.com/juliusbaxter/mor1kx-dev-env/wiki wiki there] with details on how to get up and running with this thing.
+= Getting started =
+
+See [https://github.com/openrisc/mor1kx/wiki/Setting-up-a-mor1kx-development-and-verification-environment this guide on setting up and using a simulation environment for the mor1kx core].
 
 = Implementation statistics =
 
