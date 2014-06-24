@@ -117,3 +117,28 @@ Each line contains details of an instruction executed by the processor.
 
 The snippet above shows the processor starting up at it's reset address <tt>0x100</tt> and running initialisation code (clearing registers). The <tt>S</tt> indicates it is in ''supervisor'' mode (as opposed to ''user'' mode), and the ''program counter'' (PC) is next, followed by the binary value of the instruction at that PC, and then disassembly (<tt>l.movhi r0,0x0000</tt>, for instnace moves 0 into the top half of register <tt>r0</tt>, and clears the rest of it, too). The next is the result after the execution of the instruction (<tt>r0</tt> contains 0), and then the status of the CPU's flag bit.
 
+=== Inspect waveform ===
+
+The graphical representation of the operation of the system can be viewed via the VCD file dumped out by the simulator.
+
+This file is:
+
+<pre>
+build/mor1kx-generic/sim-icarus/testlog.vcd
+</pre>
+
+Open it with [https://github.com/embecosm/chiphack/wiki/OpenRISC-tools-install#icarus-verilog-and-gtkwave GTKWave]:
+
+<pre>
+gtkwave build/mor1kx-generic/sim-icarus/testlog.vcd
+</pre>
+
+In the hierarchy browser window in the top left-hand corner of the window, expand `orpsoc_tb` and then <tt>dut</tt> (this is an acronym of ''design under test'', a commonly used term for the thing we're testing). Highlight the <tt>mor1kx0</tt> instance to get a list of its signals in the window below.
+
+Select the signals beginning with <tt>iwbm...</tt> (click then shift+click) and click the <tt>Insert</tt> button below that pane. Do the same again for the <tt>dwbm...</tt> signals. This should make some signals appear in the waveform frame on the right. These signals are the ''instruction bus'' and ''data bus'' of the processor. They are separate buses, showing off the [http://en.wikipedia.org/wiki/Harvard_architecture Harvard architecture] of the processor, that is they have separate access buses for instruction and data.
+
+Click the zoom out button (minus sign icon) to zoom out and show the first
+
+[[https://googledrive.com/host/0B8QBx9Nr1WjyeVlGNUlHT0tyTzQ/fusesoc-mor1kx-generic-booting.PNG]]
+
+The above screenshot shows the first few accesses on the instruction bus, with the processor fetching the first number of instructions. Zooming out further will show the processors activity becomes less regular eventually. This is due to the processor executing from its cache and performing things like data accesses. 
