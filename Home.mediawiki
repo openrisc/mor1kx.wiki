@@ -6,7 +6,7 @@ The mor1kx is an [http://opencores.org/or1k/Architecture_Specification OpenRISC 
 
 There's [https://github.com/openrisc/mor1kx/blob/master/doc/mor1kx.asciidoc more documentation in AsciiDoc format] in the <tt>doc/</tt> path.
 
-= Getting started =
+= Get started =
 
 See [https://github.com/openrisc/mor1kx/wiki/Setting-up-a-mor1kx-development-and-verification-environment this guide on setting up and using a simulation environment for the mor1kx core].
 
@@ -23,21 +23,15 @@ Email the  [http://opencores.org/or1k/OR1K:Community_Portal#Mailing_lists OpenRI
 
 = Code Size =
 
-Out of interest, here is how much code there is as of commit [https://github.com/openrisc/mor1kx/commit/3e1de595ea8adcdd75edfb7cc748eadddafee168 3e1de595ea8adcdd75edfb7cc748eadddafee168] (Verilog is similar to C code in terms of comments and general rules, so we'll count as C code here).
+Using "cloc --force-lang="C" *.v" we have the following statistics for mor1kx at the v2.1 release:
 
-Here's the code size as calculated with <tt>cloc --force-lang="C" *.v</tt>:
-
- 36 text files.
- 6 unique files.                              
- 0 files ignored. 
- http://cloc.sourceforge.net v 1.56  T=0.5 s (72.0 files/s, 31542.0 lines/s)
- -------------------------------------------------------------------------------
- Language                     files          blank        comment           code
- -------------------------------------------------------------------------------
- C                               36           2074           2502          11195
- -------------------------------------------------------------------------------
- SUM:                            36           2074           2502          11195
- -------------------------------------------------------------------------------
+<pre>
+-------------------------------------------------------------------------------
+Language                     files          blank        comment           code
+-------------------------------------------------------------------------------
+C                               39           2340           2981          12228
+-------------------------------------------------------------------------------
+</pre>
 
 = Licensing =
 
