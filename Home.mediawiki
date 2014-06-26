@@ -10,6 +10,13 @@ There's [https://github.com/openrisc/mor1kx/blob/master/doc/mor1kx.asciidoc more
 
 See [https://github.com/openrisc/mor1kx/wiki/Setting-up-a-mor1kx-development-and-verification-environment this guide on setting up and using a simulation environment for the mor1kx core].
 
+= Get in touch =
+
+Email the  [http://opencores.org/or1k/OR1K:Community_Portal#Mailing_lists OpenRISC mailing lists].
+
+[http://webchat.freenode.net/?channels=openrisc Chat with us in #openrisc on irc.freenode.net].
+
+
 = Implementation statistics =
 
 [[Implementation-Statistics|This is on a page of its own.]]
