@@ -5,7 +5,6 @@ Configuring the mor1kx core can be a daunting task.  The below is an attempt to 
 |OPTION_OPERAND_WIDTH|Specifies the CPU data and address widths|32|32,64,etc| |
 |OPTION_CPU0|Specifies the CPU pipeline core|`CAPPUCCINO`|`CAPPUCCINO` `ESPRESSO` `PRONTO_ESPRESSO`| |
 |OPTION_RESET_PC|Specifies the program counter upon reset|`0x100`|n| |
-
 |Caching parameters|
 |FEATURE_DATACACHE|Enable memory access data caching|`NONE`|`ENABLED` `NONE`| |
 |OPTION_DCACHE_BLOCK_WIDTH|Specifies the address width of a cache block|5|`n`| |
@@ -18,7 +17,6 @@ Configuring the mor1kx core can be a daunting task.  The below is an attempt to 
 |OPTION_ICACHE_SET_WIDTH|Specifies the set address width|9|`n`| |
 |OPTION_ICACHE_WAYS|Specifies the number of blocks per set|2|`n`| |
 |OPTION_ICACHE_LIMIT_WIDTH|pecifies the maximun address width|32|`n`| |
-
 |Memory Management Unit MMU parameters|
 |FEATURE_DMMU|Enable the data bus MMU|`NONE`|`ENABLED` `NONE`| |
 |FEATURE_DMMU_HW_TLB_RELOAD|Enable hardware TLB reload|`NONE`|`ENABLED` `NONE`|Linux expects `NONE`|
@@ -28,14 +26,12 @@ Configuring the mor1kx core can be a daunting task.  The below is an attempt to 
 |FEATURE_IMMU_HW_TLB_RELOAD|Enable hardware TLB reload|`NONE`|`ENABLED` `NONE`|Linux expects `NONE`|
 |OPTION_IMMU_SET_WIDTH|Specifies the set address width|6|`n`| |
 |OPTION_IMMU_WAYS|Specifies the number of ways per set|1|`n`| |
-
 |System bus parameters|
 |FEATURE_STORE_BUFFER|Enables the load store unit store buffer|`ENABLED`|`ENABLED` `NONE`| |
 |OPTION_STORE_BUFFER_DEPTH_WIDTH|Specifies the load store unit store buffer depth|8|1-n| |
 |BUS_IF_TYPE|Specify the bus interface type|`WISHBONE32`|`WISHBONE32`| |
 |IBUS_WB_TYPE|Specify the Instruction bus interface type option|`B3_READ_BURSTING`|`B3_READ_BURSTING` `B3_REGISTERED_FEEDBACK` `CLASSIC`| |
 |DBUS_WB_TYPE|Specify the Data bus interface type option|`CLASSIC`|`B3_READ_BURSTING` `B3_REGISTERED_FEEDBACK` `CLASSIC`| |
-
 |Hardware unit configuration parameters|
 |FEATURE_TRACEPORT_EXEC|Enables the traceport hardware interface|`NONE`|`ENABLED` `NONE`|Verilator|
 |FEATURE_DEBUGUNIT|Enables hardware breakpoints and advanced debug unit interface|`NONE`|`ENABLED` `NONE`|OpenOCD|
@@ -51,19 +47,15 @@ Configuring the mor1kx core can be a daunting task.  The below is an attempt to 
 |OPTION_RF_WORDS|Specifies the number of registers in the register file|32|32| |
 |FEATURE_FASTCONTEXTS|Enable fast context switching|`NONE`|`ENABLED` `NONE`| |
 |FEATURE_MULTICORE|Enables the `coreid` and `numcores` SPR registers|`NONE`|`ENABLED` `NONE`| |
-
 |Exception handling options|
 |FEATURE_DSX|Enable setting this SR[DSX] flag when raising exceptions in a delay slot|`ENABLED`|`ENABLED` `NONE`| |
 |FEATURE_RANGE|Enable checking and raising range exceptions|`ENABLED`|`ENABLED` `NONE`| |
 |FEATURE_OVERFLOW|Enable checking and raising overlow exceptions|`ENABLED`|`ENABLED` `NONE`| |
-
-
 |ALU configuration options|
 |FEATURE_MULTIPLIER|Specify the multiplier implementation|`THREESTAGE`|`THREESTAGE` `PIPELINED` `SERIAL` `SIMULATION` `NONE`| |
 |FEATURE_DIVIDER|Specify the divider implementation|`SERIAL`|`SERIAL` `SIMULATION` `NONE`| |
 |OPTION_SHIFTER|Specify the shifter implementation|`BARREL`|`BARREL` `SERIAL`| |
 |FEATURE_CARRY_FLAG|Enables checking and setting the carry flag|`ENABLED`|`ENABLED` `NONE`| |
-
 |Instruction enabling options|
 |FEATURE_MAC|Enables the `l.mac*` multiply accumulate instructions|`NONE`|`ENABLED` `NONE`| |
 |FEATURE_SYSCALL|Enables the 'l.syc` instruction|`ENABLED`|`ENABLED` `NONE`| |
