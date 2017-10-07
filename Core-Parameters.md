@@ -2,143 +2,85 @@ Configuring the mor1kx core can be a daunting task.  The below is an attempt to 
 
 |Parameter|Description|Default|Values|Usage?|
 |---------|-----------|-------|------|------|
+|OPTION_OPERAND_WIDTH|Specifies the CPU data and address widths|32|32,64,etc| |
+|OPTION_CPU0|Specifies the CPU pipeline core|`CAPPUCCINO`|`CAPPUCCINO` `ESPRESSO` `PRONTO_ESPRESSO`| |
+|OPTION_RESET_PC|Specifies the program counter upon reset|`0x100`|n| |
+
+|Caching parameters|
+|FEATURE_DATACACHE|Enable memory access data caching|`NONE`|`ENABLED` `NONE`| |
+|OPTION_DCACHE_BLOCK_WIDTH|Specifies the address width of a cache block|5|`n`| |
+|OPTION_DCACHE_SET_WIDTH|Specifies the set address width|9|`n`| |
+|OPTION_DCACHE_WAYS|Specifies the number of blocks per set|2|`n`| |
+|OPTION_DCACHE_LIMIT_WIDTH|Specifies the maximun address width|32|`n`| |
+|OPTION_DCACHE_SNOOP||`NONE`|`ENABLED` `NONE`|Multicore|
+|FEATURE_INSTRUCTIONCACHE|Enable memory access instruction caching|`NONE`|`ENABLED` `NONE`| |
+|OPTION_ICACHE_BLOCK_WIDTH|Specifies the address width of a cache block|5|`n`| |
+|OPTION_ICACHE_SET_WIDTH|Specifies the set address width|9|`n`| |
+|OPTION_ICACHE_WAYS|Specifies the number of blocks per set|2|`n`| |
+|OPTION_ICACHE_LIMIT_WIDTH|pecifies the maximun address width|32|`n`| |
+
+|Memory Management Unit MMU parameters|
+|FEATURE_DMMU|Enable the data bus MMU|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_DMMU_HW_TLB_RELOAD|Enable hardware TLB reload|`NONE`|`ENABLED` `NONE`|Linux expects `NONE`|
+|OPTION_DMMU_SET_WIDTH|Specifies the set address width|6|`n`| |
+|OPTION_DMMU_WAYS|Specifies the number of ways per set|1|`n`| |
+|FEATURE_IMMU|Enable the instruction bus MMU|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_IMMU_HW_TLB_RELOAD|Enable hardware TLB reload|`NONE`|`ENABLED` `NONE`|Linux expects `NONE`|
+|OPTION_IMMU_SET_WIDTH|Specifies the set address width|6|`n`| |
+|OPTION_IMMU_WAYS|Specifies the number of ways per set|1|`n`| |
+
+|System bus parameters|
+|FEATURE_STORE_BUFFER|Enables the load store unit store buffer|`ENABLED`|`ENABLED` `NONE`| |
+|OPTION_STORE_BUFFER_DEPTH_WIDTH|Specifies the load store unit store buffer depth|8|1-n| |
+|BUS_IF_TYPE|Specify the bus interface type|`WISHBONE32`|`WISHBONE32`| |
+|IBUS_WB_TYPE|Specify the Instruction bus interface type option|`B3_READ_BURSTING`|`B3_READ_BURSTING` `B3_REGISTERED_FEEDBACK` `CLASSIC`| |
+|DBUS_WB_TYPE|Specify the Data bus interface type option|`CLASSIC`|`B3_READ_BURSTING` `B3_REGISTERED_FEEDBACK` `CLASSIC`| |
+
+|Hardware unit configuration parameters|
+|FEATURE_TRACEPORT_EXEC|Enables the traceport hardware interface|`NONE`|`ENABLED` `NONE`|Verilator|
 |FEATURE_DEBUGUNIT|Enables hardware breakpoints and advanced debug unit interface|`NONE`|`ENABLED` `NONE`|OpenOCD|
-|FEATURE_CMOV|Enables the `l.cmov` instruction|`ENABLED`|`ENABLED` `NONE`| |
+|FEATURE_PERFCOUNTERS|Enables the performance counters unit|`NONE`|`ENABLED` `NONE`| |
+|OPTION_PERFCOUNTERS_NUM|Specifies the number of performance counters to generate|0|n| |
+|FEATURE_TIMER|Enable the internal OpenRISC timer|`ENABLED`|`ENABLED` `NONE`| |
+|FEATURE_PIC|Enable the internal OpenRISC PIC|`ENABLED`|`ENABLED` `NONE`| |
+|OPTION_PIC_TRIGGER|Specifies the PIC trigger mode|`LEVEL`|`LEVEL` `EDGE` `LATCHED_LEVEL`| |
+|OPTION_PIC_NMI_WIDTH|Specifies non maskable interrupts width, starting at 0, these interrupts will not be reset or maskable|0|0-32| |
+|OPTION_RF_CLEAR_ON_INIT|Enables clearing all registers on initialization|0|0,1| |
+|OPTION_RF_NUM_SHADOW_GPR|Specifies the number of shadow register files|0|0-16|`>1` for Multicore|
+|OPTION_RF_ADDR_WIDTH|Specifies the address width of the register file|5|5| |
+|OPTION_RF_WORDS|Specifies the number of registers in the register file|32|32| |
+|FEATURE_FASTCONTEXTS|Enable fast context switching|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_MULTICORE|Enables the `coreid` and `numcores` SPR registers|`NONE`|`ENABLED` `NONE`| |
+
+|Exception handling options|
+|FEATURE_DSX|Enable setting this SR[DSX] flag when raising exceptions in a delay slot|`ENABLED`|`ENABLED` `NONE`| |
+|FEATURE_RANGE|Enable checking and raising range exceptions|`ENABLED`|`ENABLED` `NONE`| |
+|FEATURE_OVERFLOW|Enable checking and raising overlow exceptions|`ENABLED`|`ENABLED` `NONE`| |
+
+
+|ALU configuration options|
+|FEATURE_MULTIPLIER|Specify the multiplier implementation|`THREESTAGE`|`THREESTAGE` `PIPELINED` `SERIAL` `SIMULATION` `NONE`| |
+|FEATURE_DIVIDER|Specify the divider implementation|`SERIAL`|`SERIAL` `SIMULATION` `NONE`| |
+|OPTION_SHIFTER|Specify the shifter implementation|`BARREL`|`BARREL` `SERIAL`| |
+|FEATURE_CARRY_FLAG|Enables checking and setting the carry flag|`ENABLED`|`ENABLED` `NONE`| |
+
+|Instruction enabling options|
+|FEATURE_MAC|Enables the `l.mac*` multiply accumulate instructions|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_SYSCALL|Enables the 'l.syc` instruction|`ENABLED`|`ENABLED` `NONE`| |
+|FEATURE_TRAP|Enables the 'l.trap` instruction|`ENABLED`|`ENABLED` `NONE`| |
 |FEATURE_ADDC|Enables the 'l.addc` instruction|`ENABLED`|`ENABLED` `NONE`| |
-|FEATURE_SRA|Enables the 'l.dra` instruction|`ENABLED`|`ENABLED` `NONE`| |
+|FEATURE_SRA|Enables the 'l.sra` instruction|`ENABLED`|`ENABLED` `NONE`| |
 |FEATURE_ROR|Enables the 'l.ror` instruction|`NONE`|`ENABLED` `NONE`| |
-|FEATURE_EXT|Enables the 'l.ext` instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_EXT|Enables the 'l.ext*` instructions|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_CMOV|Enables the `l.cmov` instruction|`ENABLED`|`ENABLED` `NONE`| |
 |FEATURE_FFL1|Enables the 'l.ffl1` instruction|`ENABLED`|`ENABLED` `NONE`|Linux|
 |FEATURE_ATOMIC|Enables the 'l.lwa` and `l.swa` instructions|`ENABLED`|`ENABLED` `NONE`|Linux SMP|
-
-<pre>
-        /* hardware breakpoints and debug unit interface for OpenOCD, REQUIRED.  */
-        .FEATURE_DEBUGUNIT              ("ENABLED"),
-
-        /* Support for the CMOV instruction, not needed, not used in kernel.  */
-        .FEATURE_CMOV                   ("ENABLED"),
-
-        /* Enables cache line snoop and coreid registers, RECOMMENDED.  */
-        .FEATURE_MULTICORE              ("ENABLED"),
-
-        /* Enables "traceport" debugging for Verilator we use DEBUG UNIT, not needed.  */
-        .FEATURE_TRACEPORT_EXEC         ("ENABLED"),
-
-        /* ICACHE Nice to have, but not required.  */
-        .FEATURE_INSTRUCTIONCACHE       ("ENABLED"),
-        /* Default cache changes, not sure of background but I recommend
-           going with these.  */
-        .OPTION_ICACHE_BLOCK_WIDTH      (5),
-        .OPTION_ICACHE_SET_WIDTH        (7),
-        .OPTION_ICACHE_WAYS             (1),
-        .OPTION_ICACHE_LIMIT_WIDTH      (32),
-
-        /* MMUs are REQUIRED. */
-        .FEATURE_IMMU                   ("ENABLED"),
-        .FEATURE_DMMU                   ("ENABLED"),
-
-        /* DACACHE is Nice to have, but not required.  I saw some bugs in
-           this when testing multicore so I disabled it actually!  */
-        .FEATURE_DATACACHE              ("ENABLED"),
-        /* Again not sure why these are different then defaults.  But I
-           recommend going with these sizes.  */
-        .OPTION_DCACHE_BLOCK_WIDTH      (5),
-        .OPTION_DCACHE_SET_WIDTH        (7),
-        .OPTION_DCACHE_WAYS             (1),
-        .OPTION_DCACHE_LIMIT_WIDTH      (31),
-
-        /* Control the bus interface,  most openrisc stuff usese wishbone
-           but you can use what you like.  */
-        .IBUS_WB_TYPE                   ("B3_REGISTERED_FEEDBACK"),
-        .DBUS_WB_TYPE                   ("B3_REGISTERED_FEEDBACK"),
-        /* The core implementation Cappuccino supports MMU etc, use this
-           one. REQUIRED.  */
-        .OPTION_CPU0                    ("CAPPUCCINO"),
-        /* For the kernel this is needed, but I know you have patches to
-           fix this.  */
-        .OPTION_RESET_PC                (32'h00000100)
-</pre>
-
-All parameters
-<pre>
-    parameter OPTION_OPERAND_WIDTH	= 32,
-    parameter OPTION_CPU0		= "CAPPUCCINO",
-
-    parameter FEATURE_DATACACHE		= "NONE",
-    parameter OPTION_DCACHE_BLOCK_WIDTH	= 5,
-    parameter OPTION_DCACHE_SET_WIDTH	= 9,
-    parameter OPTION_DCACHE_WAYS	= 2,
-    parameter OPTION_DCACHE_LIMIT_WIDTH	= 32,
-    parameter OPTION_DCACHE_SNOOP = "NONE",
-
-    parameter FEATURE_DMMU		= "NONE",
-    parameter FEATURE_DMMU_HW_TLB_RELOAD = "NONE",
-    parameter OPTION_DMMU_SET_WIDTH	= 6,
-    parameter OPTION_DMMU_WAYS		= 1,
-
-    parameter FEATURE_INSTRUCTIONCACHE	= "NONE",
-    parameter OPTION_ICACHE_BLOCK_WIDTH	= 5,
-    parameter OPTION_ICACHE_SET_WIDTH	= 9,
-    parameter OPTION_ICACHE_WAYS	= 2,
-    parameter OPTION_ICACHE_LIMIT_WIDTH	= 32,
-
-    parameter FEATURE_IMMU		= "NONE",
-    parameter FEATURE_IMMU_HW_TLB_RELOAD = "NONE",
-    parameter OPTION_IMMU_SET_WIDTH	= 6,
-    parameter OPTION_IMMU_WAYS		= 1,
-
-    parameter FEATURE_TIMER		= "ENABLED",
-    parameter FEATURE_DEBUGUNIT		= "NONE",
-    parameter FEATURE_PERFCOUNTERS	= "NONE",
-    parameter OPTION_PERFCOUNTERS_NUM = 0,
-
-
-
-    parameter FEATURE_PIC		= "ENABLED",  Enable the internal PIC
-    parameter OPTION_PIC_TRIGGER	= "LEVEL",    "LEVEL" "EDGE" "LATCHED_LEVEL"
-    parameter OPTION_PIC_NMI_WIDTH	= 0,          Non maskable interrupts width, 0-32, starting at 0
-
-    parameter FEATURE_DSX		= "ENABLED",  Enable setting this SR[DSX] flag when raising exceptions in a delay slot
-    parameter FEATURE_RANGE		= "ENABLED",  Enable checking and raising range exceptions
-    parameter FEATURE_OVERFLOW		= "ENABLED",
-    parameter FEATURE_CARRY_FLAG	= "ENABLED",
-
-    parameter FEATURE_FASTCONTEXTS	= "NONE",
-
-    parameter OPTION_RF_CLEAR_ON_INIT	= 0,          Refister File
-    parameter OPTION_RF_NUM_SHADOW_GPR	= 0,
-    parameter OPTION_RF_ADDR_WIDTH	= 5,
-    parameter OPTION_RF_WORDS		= 32,
-    parameter OPTION_RESET_PC		= {{(OPTION_OPERAND_WIDTH-13){1'b0}},
-					   `OR1K_RESET_VECTOR,8'd0},
-    parameter FEATURE_MULTIPLIER	= "THREESTAGE",  "PIPELINED"  "SERIAL" "SIMULATION" "NONE"
-    parameter FEATURE_DIVIDER		= "SERIAL",      "SIMULATION" "NONE"
-
-    parameter FEATURE_MAC		= "NONE",     Multiply and accumulate instructions
-    parameter FEATURE_SYSCALL		= "ENABLED",
-    parameter FEATURE_TRAP		= "ENABLED",
-    parameter FEATURE_ADDC		= "ENABLED",
-    parameter FEATURE_SRA		= "ENABLED",
-    parameter FEATURE_ROR		= "NONE",
-    parameter FEATURE_EXT		= "NONE",
-    parameter FEATURE_CMOV		= "ENABLED",
-    parameter FEATURE_FFL1		= "ENABLED",
-    parameter FEATURE_ATOMIC		= "ENABLED",
-    parameter FEATURE_CUST1		= "NONE",
-    parameter FEATURE_CUST2		= "NONE",
-    parameter FEATURE_CUST3		= "NONE",
-    parameter FEATURE_CUST4		= "NONE",
-    parameter FEATURE_CUST5		= "NONE",
-    parameter FEATURE_CUST6		= "NONE",
-    parameter FEATURE_CUST7		= "NONE",
-    parameter FEATURE_CUST8		= "NONE",
-    parameter FEATURE_FPU		= "NONE", // ENABLED|NONE: actual for cappuccino pipeline only
-    parameter OPTION_SHIFTER		= "BARREL",  "SERIAL"
-    parameter FEATURE_STORE_BUFFER	= "ENABLED",  Load store unit stor buffer
-    parameter OPTION_STORE_BUFFER_DEPTH_WIDTH = 8,
-    parameter FEATURE_MULTICORE	= "NONE",    coreid and numcore SPRs
-    parameter FEATURE_TRACEPORT_EXEC = "NONE",     verilator
-    parameter BUS_IF_TYPE		= "WISHBONE32",    - must be so
-    parameter IBUS_WB_TYPE		= "B3_READ_BURSTING",  "B3_REGISTERED_FEEDBACK" "CLASSIC" 
-    parameter DBUS_WB_TYPE		= "CLASSIC"
-</pre>
+|FEATURE_CUST1|Enables the 'l.cust*` custom instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_CUST2|Enables the 'l.cust*` custom instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_CUST3|Enables the 'l.cust*` custom instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_CUST4|Enables the 'l.cust*` custom instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_CUST5|Enables the 'l.cust*` custom instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_CUST6|Enables the 'l.cust*` custom instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_CUST7|Enables the 'l.cust*` custom instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_CUST8|Enables the 'l.cust*` custom instruction|`NONE`|`ENABLED` `NONE`| |
+|FEATURE_FPU|Enables the FPU unit, for cappuccino pipeline only|`NONE`|`ENABLED` `NONE`| |
