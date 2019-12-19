@@ -1,5 +1,11 @@
 This is a guide to setting up an environment to work with the ''mor1kx'' OpenRISC processor.
 
+= Update =
+
+There is a newer guide to getting FuseSoC and mor1kx environments up and running, courtesy of the legendary Stafford Horne, here: http://stffrdhrn.github.io/hardware/embedded/openrisc/2019/06/11/or1k_marocchino.html
+
+I would recommend following that than anything that follows.
+
 = Overview =
 
 This page will detail a set up which allows the development and verification of the ''mor1kx'' processor.
